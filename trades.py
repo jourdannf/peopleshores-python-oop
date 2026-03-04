@@ -28,7 +28,7 @@ class Trade(metaclass=ABCMeta):
         return price
 
     def __verify_quantity(self, quantity):
-        if not isinstance(int):
+        if not isinstance(quantity, int):
             raise TypeError("quantity only accepts interger values")
         elif quantity <= 0:
             raise ValueError("quantity doesn't accept negative or zero values")

@@ -4,7 +4,7 @@ from unittest import main
 from unittest.mock import patch
 from trades import Stock
 
-class test_tradebook_constructor(TestCase):
+class TestTradebookConstructor(TestCase):
 
     def test_tradebook_creation(self):
         """test that tradebook is properly made"""
@@ -16,7 +16,7 @@ class test_tradebook_constructor(TestCase):
         self.assertEqual(tb.big_trades_list, [])
         self.assertEqual(Tradebook.count, 0)
 
-class test_tradebook_add(TestCase):
+class TestTradebookAdd(TestCase):
 
     # @patch('Tradebook.reference_list', return_value=[Stock("id1", "FKI", "APPL", 100.00, 200, "buy")])
     # @patch('Stock.__eq__', return_value=True)
@@ -102,5 +102,3 @@ class test_tradebook_add(TestCase):
         self.assertEqual(len(tradebook.reference_list), 2)
         self.assertEqual(len(tradebook.small_trades_list), 2)
         self.assertEqual(len(tradebook.big_trades_list), 1)
-
-main()

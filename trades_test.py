@@ -2,7 +2,7 @@ from unittest import TestCase
 from unittest import main
 from trades import Stock
 
-class test_stock_trades_creation(TestCase):
+class TestStockTradesCreation(TestCase):
     def test_stock_creation_all(self):
         """stock creation with all values test"""
         s1 = Stock("id1", "FKI", "APPL", 300.50, 500, "sell")
@@ -91,7 +91,7 @@ class test_stock_trades_creation(TestCase):
             Stock("id1", "FKI", "APPL", 300.50, 500, 1)
 
     
-class test_stock_trades_methods(TestCase):
+class TestStockTradesMethods(TestCase):
     def setUp(self):
         self.s1 = Stock("id1", "FKI", "APPL", 100.00, 200, "buy")
 
@@ -151,5 +151,6 @@ class test_stock_trades_methods(TestCase):
 
         self.assertLess(s2, self.s1)
 
-main()
+if __name__ == '__main__':
+    main()
 

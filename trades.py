@@ -14,15 +14,6 @@ class Stock(Trade):
 
     def get_value():
         pass
-    
-    def get_symbol():
-        pass
-    
-    def get_exchange():
-        pass
-
-    def get_side():
-        pass
 
     def __str__():
         pass

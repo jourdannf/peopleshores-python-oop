@@ -8,8 +8,8 @@ class Tradebook(object):
     def print_reference_trade_statistics(self):
         pass
 
-    def print_small_trades_statistics():
+    def print_small_trades_statistics(self):
         pass
 
-    def print_large_trades_statistics():
+    def print_large_trades_statistics(self):
         pass

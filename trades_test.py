@@ -8,12 +8,12 @@ class test_stock_trades_creation(TestCase):
         s1 = Stock("id1", "FKI", "APPL", 300.50, 500, "sell")
 
         self.assertIsNotNone(s1)
-        self.assertEquals(s1.utid, "id1", "ID is incorrect")
-        self.assertEquals(s1.exchange, "FKI", "Exchange is incorrect")
-        self.assertEquals(s1.symbol, "APPL", "Symbol is incorrect")
-        self.assertEquals(s1.price, 300.50, "Price is incorrect")
-        self.assertEquals(s1.quantity, 500, "Quantity is incorrect")
-        self.assertEquals(s1.side, "sell", "Side is incorrect")
+        self.assertEqual(s1.utid, "id1", "ID is incorrect")
+        self.assertEqual(s1.exchange, "FKI", "Exchange is incorrect")
+        self.assertEqual(s1.symbol, "APPL", "Symbol is incorrect")
+        self.assertEqual(s1.price, 300.50, "Price is incorrect")
+        self.assertEqual(s1.quantity, 500, "Quantity is incorrect")
+        self.assertEqual(s1.side, "sell", "Side is incorrect")
     
     def test_stock_creation_missing(self):
         """stock creation with missing values"""
@@ -101,43 +101,43 @@ class test_stock_trades_methods(TestCase):
         expected_value = 20000.00
 
         self.assertIsNotNone(value)
-        self.assertEquals(value, expected_value)
+        self.assertEqual(value, expected_value)
     
     def test_equals_same_stock_params(self):
         """test for equals operator when two stock trades are exactly the same"""
         s2 = Stock("id1", "FKI", "APPL", 100.00, 200, "buy")
 
-        self.assertEquals(self.s1, s2)
+        self.assertEqual(self.s1, s2)
 
     def test_equals_same_value_only(self):
         """test for equals operator when two stock trades are only the same in their values"""
         s2 = Stock("id2", "OEH", "FB", 100.00, 200, "sell")
 
-        self.assertEquals(self.s1, s2)
+        self.assertEqual(self.s1, s2)
 
     def test_not_equals_stocks_with_different_params_all(self):
         """test for not equals when stock trades have all parameters different"""
         s2 = Stock("id2", "OEH", "FB", 100.00, 250, "sell")
         
-        self.assertNotEquals(self.s1, s2)
+        self.assertNotEqual(self.s1, s2)
 
     def test_not_equals_stocks_with_same_symbol(self):
         """test for not equals when stock trades have all parameters different except for symbol"""
         s2 = Stock("id2", "OEH", "APPL", 100.00, 250, "sell")
 
-        self.assertNotEquals(self.s1, s2)
+        self.assertNotEqual(self.s1, s2)
 
     def test_not_equals_stocks_with_same_exchange(self):
         """test for not equals when stock trades have all parameters different except for exchange"""
         s2 = Stock("id2", "FKI", "FB", 100.00, 250, "sell")
 
-        self.assertNotEquals(self.s1, s2)
+        self.assertNotEqual(self.s1, s2)
 
     def test_str(self):
         """test that string method returns in correct format with correct values"""
         string_val = s1.__str__()
 
-        self.assertEquals(string_val, "Stock[udti=id1, exchange=FKI, symbol=APPL, price=100.00, quantity=250, side=sell]")
+        self.assertEqual(string_val, "Stock[udti=id1, exchange=FKI, symbol=APPL, price=100.00, quantity=250, side=sell]")
 
     def test_greater_than(self):
         """test that s2 is greater than s1"""

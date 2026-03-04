@@ -93,6 +93,7 @@ class Stock(Trade):
         
 
     def __lt__(self, other):
-        pass
+        if isinstance(other, Stock):
+            return self.get_value() < other.get_value()
 
     __repr__ = __str__

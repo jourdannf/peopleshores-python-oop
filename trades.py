@@ -44,7 +44,7 @@ class Stock(Trade):
     def __init__(self, utid, exchange, symbol, price, quantity, side):
         super().__init__(utid, price, quantity)
         self.exchange = self.__verify_exchange(exchange)
-        self.symbol = symbol
+        self.symbol = self.__verify_symbol(symbol)
         self.side = self.__verify_side(side)
 
 
@@ -53,7 +53,16 @@ class Stock(Trade):
             raise TypeError("exchange only accepts string values")
         elif exchange == "":
             raise ValueError("exchange doesn't accept empty strings")
+        
         return exchange
+
+    def __verify_symbol(self, symbol):
+        if not isinstance(symbol, str):
+            raise TypeError("symbol only accepts string values")
+        elif symbol == "":
+            raise ValueError("symbol doesn't accept empty strings")
+
+        return symbol
 
     def __verify_side(self, side):
         if not isinstance(side, str):

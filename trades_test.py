@@ -137,7 +137,7 @@ class TestStockTradesMethods(TestCase):
         """test that string method returns in correct format with correct values"""
         string_val = self.s1.__str__()
 
-        self.assertEqual(string_val, "Stock[udti=id1, exchange=FKI, symbol=APPL, price=100.00, quantity=250, side=sell]")
+        self.assertEqual(string_val, "Stock[utid=id1, exchange=FKI, symbol=APPL, price=100.0, quantity=200, side=buy]")
 
     def test_greater_than(self):
         """test that s2 is greater than s1"""

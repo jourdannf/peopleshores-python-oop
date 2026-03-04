@@ -76,7 +76,7 @@ class Stock(Trade):
         return self.price * self.quantity
 
     def __str__(self):
-        pass
+        return f"Stock[utid={self.utid}, exchange={self.exchange}, symbol={self.symbol}, price={self.price}, quantity={self.quantity}, side={self.side}]"
     
     def __eq__(self, other):
         return isinstance(other, Stock) and self.get_value() == other.get_value()

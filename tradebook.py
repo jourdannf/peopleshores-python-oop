@@ -6,17 +6,22 @@ class Tradebook(object):
         self.small_trades_list = []
         self.big_trades_list = []
 
-    def add(self, stock):
-        if not issubclass(type(stock), Trade):
+    def add(self, trade):
+        if not issubclass(type(trade), Trade):
             return
 
         if len(self.reference_list) == 0:
-            # self.reference.append(stock)
+            self.reference_list.append(trade)
             return
 
-        reference_trade = self.reference_list
+        reference_trade = self.reference_list[0]
         
-        # if stock >
+        if trade > reference_trade:
+            self.big_trades_list.append(trade)
+        elif trade < reference_trade:
+            self.small_trades_list.append(trade)
+        else:
+            self.reference_list.append(trade)
     
     def print_reference_trade_statistics(self):
         pass

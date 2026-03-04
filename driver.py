@@ -1,4 +1,5 @@
 from trades import Stock
+from tradebook import Tradebook
 
 stock1 = Stock("id1", "CHX", "FB", 100.00, 120, "sell")
 print(stock1)
@@ -20,3 +21,23 @@ stock9 = Stock("id9", "NYSE", "AAPL", 150.73, 80, "sell")
 print(stock9)
 stock10 = Stock("id10", "CHX", "ORCL", 75.89, 170, "sell")
 print(stock10)
+
+# Call the Tradebook constructor
+tradebook = Tradebook()
+ 
+# Add the trades to the Tradebook
+tradebook.add(stock1)
+tradebook.add(stock2)
+tradebook.add(stock3)
+tradebook.add(stock4)
+tradebook.add(stock5)
+tradebook.add(stock6)
+tradebook.add(stock7)
+tradebook.add(stock8)
+tradebook.add(stock9)
+tradebook.add(stock10)
+ 
+# Generate and print the statistics
+tradebook.print_reference_trades_statistics()
+tradebook.print_small_trades_statistics()
+tradebook.print_large_trades_statistics()

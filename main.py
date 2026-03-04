@@ -1,5 +1,6 @@
 import csv
 from trades import Stock
+
 from tradebook import Tradebook
 
 tb = Tradebook()
@@ -12,8 +13,6 @@ with open(file_path) as csvfile:
     count = 1
 
     for row in reader:
-        if count == 4:
-            break
 
         utid = "id" + str(count)
         exchange = row[1]
@@ -26,11 +25,9 @@ with open(file_path) as csvfile:
         tb.add(stock)
         count += 1
 
-#grab every stock from list
-#get value of stock
-#add it to total
-#return total
-#get_total_value(trades_li)
+tb.print_reference_trades_statistics()
+tb.print_small_trades_statistics()
+tb.print_large_trades_statistics()
 
 def get_total_value(trades_li, symbol=None, exchange=None):
     total_purchases = 0.0
@@ -48,7 +45,7 @@ def get_total_value(trades_li, symbol=None, exchange=None):
 
 while True:
     print("\nMenu")
-    print("1. Summarize total value of all trades for this day \n2. Summarize total value of trades by symbol \n3. Summarize total value of trades by exchange")
+    print("1. Summarize total value of all trades for this day \n2. Summarize total value of trades by symbol \n3. Summarize total value of trades by exchange \n4. Exit")
 
     option = int(input(""))
 
@@ -63,6 +60,8 @@ while True:
     if option == 3:
         exchange = input("Enter the exchange you want to filter by: ").upper()
         totals = get_total_value(allTrades, exchange=exchange)
+    if option == 4 or option == "exit":
+        break
 
     print("Total purchases are " + str(totals["purchases"]))
     print("Total sales are " + str(totals["sales"]))

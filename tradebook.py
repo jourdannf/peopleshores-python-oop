@@ -1,6 +1,8 @@
 class Tradebook(object):
     def __init__(self):
-        pass
+        self.reference_list = []
+        self.small_trades_list = []
+        self.big_trades_list = []
 
     def add(self, stock):
         pass

@@ -90,6 +90,7 @@ class Stock(Trade):
     def __gt__(self, other):
         if isinstance(other, Stock):
             return self.get_value() > other.get_value()
+        # What happens otherwise
         
 
     def __lt__(self, other):

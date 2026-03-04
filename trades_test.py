@@ -135,7 +135,7 @@ class TestStockTradesMethods(TestCase):
 
     def test_str(self):
         """test that string method returns in correct format with correct values"""
-        string_val = s1.__str__()
+        string_val = self.s1.__str__()
 
         self.assertEqual(string_val, "Stock[udti=id1, exchange=FKI, symbol=APPL, price=100.00, quantity=250, side=sell]")
 

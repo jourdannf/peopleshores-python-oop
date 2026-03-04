@@ -73,19 +73,23 @@ class Stock(Trade):
         return side
 
     def get_value(self):
-        pass
+        return self.price * self.quantity
 
     def __str__(self):
         pass
     
     def __eq__(self, other):
-        pass
+        return isinstance(other, Stock) and self.get_value() == other.get_value()
     
     def __ne__(self, other):
-        pass
+        if not isinstance(other,Stock):
+            return true
+        else:
+            return self.get_value() != other.get_value()
 
     def __gt__(self, other):
         pass
+        
 
     def __lt__(self, other):
         pass

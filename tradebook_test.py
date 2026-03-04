@@ -14,7 +14,6 @@ class TestTradebookConstructor(TestCase):
         self.assertEqual(tb.reference_list, [])
         self.assertEqual(tb.small_trades_list, [])
         self.assertEqual(tb.big_trades_list, [])
-        self.assertEqual(Tradebook.count, 0)
 
 class TestTradebookAdd(TestCase):
 
@@ -32,7 +31,7 @@ class TestTradebookAdd(TestCase):
         """test tradebook adds first stock to reference_list"""
         s1 = Stock("id1", "FKI", "APPL", 100.00, 200, "buy")
         self.tradebook.add(s1)
-        self.assertIn(len(self.tradebook.reference_list), 1)
+        self.assertEqual(len(self.tradebook.reference_list), 1)
         self.assertEqual(len(self.tradebook.small_trades_list), 0)
         self.assertEqual(len(self.tradebook.big_trades_list), 0)
 

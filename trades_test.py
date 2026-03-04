@@ -1,6 +1,7 @@
 from unittest import TestCase
 from unittest import main
 from trades import Stock
+from trades import Trade
 
 class TestStockTradesCreation(TestCase):
     def test_stock_creation_all(self):

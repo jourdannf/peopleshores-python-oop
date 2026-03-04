@@ -79,22 +79,22 @@ class Stock(Trade):
         return f"Stock[utid={self.utid}, exchange={self.exchange}, symbol={self.symbol}, price={self.price}, quantity={self.quantity}, side={self.side}]"
     
     def __eq__(self, other):
-        return isinstance(other, Stock) and self.get_value() == other.get_value()
+        return issubclass(type(other), Trade) and self.get_value() == other.get_value()
     
     def __ne__(self, other):
-        if not isinstance(other,Stock):
+        if not issubclass(type(other), Trade):
             return true
         else:
             return self.get_value() != other.get_value()
 
     def __gt__(self, other):
-        if isinstance(other, Stock):
+        if issubclass(type(other), Trade):
             return self.get_value() > other.get_value()
         # What happens otherwise
         
 
     def __lt__(self, other):
-        if isinstance(other, Stock):
+        if issubclass(type(other), Trade):
             return self.get_value() < other.get_value()
 
     __repr__ = __str__

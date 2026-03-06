@@ -1,4 +1,5 @@
 from abc import ABCMeta, abstractmethod
+from decimal import Decimal
 import re
 
 class Trade(metaclass=ABCMeta):
@@ -6,7 +7,7 @@ class Trade(metaclass=ABCMeta):
         self.utid = self.__verify_utid(utid)
         self.price = self.__verify_price(price)
         self.quantity = self.__verify_quantity(quantity)
-        pass
+        
     
     def __verify_utid(self, utid):
         if not isinstance(utid, str):
@@ -20,8 +21,8 @@ class Trade(metaclass=ABCMeta):
         return utid
 
     def __verify_price(self, price):
-        if not (isinstance(price, float) or isinstance(price, int)):
-            raise TypeError("price only accepts float or interger values")
+        if not (isinstance(price, Decimal)):
+            raise TypeError("price only accepts Decimal values")
         elif price <= 0 or price <= 0.0:
             raise ValueError("price doesn't accept negative or zero values")
         

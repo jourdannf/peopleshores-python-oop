@@ -2,6 +2,7 @@ import csv
 from trades import Stock
 
 from tradebook import Tradebook
+from decimal import Decimal
 
 tb = Tradebook()
 allTrades = []
@@ -13,12 +14,11 @@ with open(file_path) as csvfile:
     count = 1
 
     for row in reader:
-
         utid = "id" + str(count)
         exchange = row[1]
         symbol = row[2]
         quantity = int(row[3])
-        price = float(row[4])
+        price = Decimal(row[4])
         side = row[5]
         stock = Stock(utid, exchange, symbol, price, quantity, side)
         allTrades.append(stock)
@@ -30,8 +30,8 @@ tb.print_small_trades_statistics()
 tb.print_large_trades_statistics()
 
 def get_total_value(trades_li, symbol=None, exchange=None):
-    total_purchases = 0.0
-    total_sales = 0.0
+    total_purchases = Decimal(0.0)
+    total_sales = Decimal(0.0)
     for trade in trades_li:
         if (symbol != None and trade.symbol != symbol) or (exchange!= None and trade.exchange != exchange):
             continue

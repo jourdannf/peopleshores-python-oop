@@ -1,5 +1,6 @@
 from trades import Trade
 from functools import reduce
+from decimal import Decimal
 
 class Tradebook(object):
     def __init__(self):
@@ -12,6 +13,7 @@ class Tradebook(object):
             return
 
         if len(self.reference_list) == 0:
+            print("Length is zero")
             self.reference_list.append(trade)
             return
 
@@ -25,7 +27,7 @@ class Tradebook(object):
             self.reference_list.append(trade)
 
     def __calculate_stats(self, list):
-        total = 0.0
+        total = Decimal(0.0)
 
         for trade in list:
             total += trade.get_value()

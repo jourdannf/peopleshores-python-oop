@@ -32,11 +32,8 @@ class TestTradebookAdd(TestCase):
         self.tradebook.small_trades_list = []
         self.tradebook.big_trades_list = []
 
-    # @patch.object(Stock, 'get_value', return_value=Decimal(100.00) * 200, new=Stock)
-    # @patch('Stock.__eq__', return_value=True)
     def test_tradebook_add_first_only(self):
         """test tradebook adds first stock to reference_list"""
-        print(type(self.s1))
         self.tradebook.add(self.s1)
         self.assertEqual(len(self.tradebook.reference_list), 1)
         self.assertEqual(len(self.tradebook.small_trades_list), 0)
@@ -60,8 +57,7 @@ class TestTradebookAdd(TestCase):
         self.tradebook.add(self.s2)
         self.assertEqual(len(self.tradebook.reference_list), 1)
         self.assertEqual(len(self.tradebook.small_trades_list), 1)
-        self.assertEqual(len(self.tradebook.big_trades_list), 0)
-        
+        self.assertEqual(len(self.tradebook.big_trades_list), 0)     
 
     def test_tradebook_add_one_more_than(self):
         """test tradebook so second stock trade added is more than first"""

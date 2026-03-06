@@ -9,11 +9,10 @@ class Tradebook(object):
         self.big_trades_list = []
 
     def add(self, trade):
-        if not issubclass(type(trade), Trade):
+        if not isinstance(trade, Trade):
             return
 
         if len(self.reference_list) == 0:
-            print("Length is zero")
             self.reference_list.append(trade)
             return
 
